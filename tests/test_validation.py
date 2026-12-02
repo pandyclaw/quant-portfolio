@@ -15,33 +15,21 @@ from utils.validation import (
 
 class TestDeflatedSharpe:
     def test_single_trial_equals_observed(self) -> None:
-        result = deflated_sharpe_ratio(
-            observed_sharpe=1.5, num_trials=1, num_returns=252
-        )
+        result = deflated_sharpe_ratio(observed_sharpe=1.5, num_trials=1, num_returns=252)
         assert result.is_significant
         assert result.expected_max_sharpe == 0.0
 
     def test_many_trials_deflates(self) -> None:
-        result = deflated_sharpe_ratio(
-            observed_sharpe=1.0, num_trials=100, num_returns=252
-        )
-        assert not result.is_significant, (
-            "Sharpe 1.0 should not survive 100 trials"
-        )
+        result = deflated_sharpe_ratio(observed_sharpe=1.0, num_trials=100, num_returns=252)
+        assert not result.is_significant, "Sharpe 1.0 should not survive 100 trials"
 
     def test_high_sharpe_survives(self) -> None:
-        result = deflated_sharpe_ratio(
-            observed_sharpe=3.0, num_trials=50, num_returns=1000
-        )
+        result = deflated_sharpe_ratio(observed_sharpe=3.0, num_trials=50, num_returns=1000)
         assert result.is_significant
 
     def test_more_trials_harder_to_pass(self) -> None:
-        few = deflated_sharpe_ratio(
-            observed_sharpe=1.5, num_trials=5, num_returns=252
-        )
-        many = deflated_sharpe_ratio(
-            observed_sharpe=1.5, num_trials=100, num_returns=252
-        )
+        few = deflated_sharpe_ratio(observed_sharpe=1.5, num_trials=5, num_returns=252)
+        many = deflated_sharpe_ratio(observed_sharpe=1.5, num_trials=100, num_returns=252)
         assert few.p_value <= many.p_value, (
             "More trials should make it harder to pass (higher p-value)"
         )

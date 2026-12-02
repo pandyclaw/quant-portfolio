@@ -25,11 +25,31 @@ from utils.metrics import max_drawdown, sharpe_ratio
 
 # Scenario definitions: date ranges for historical crises
 SCENARIOS: dict[str, dict[str, str]] = {
-    "GFC_2008": {"start": "2008-09-01", "end": "2009-03-31", "description": "Global Financial Crisis — credit collapse, equity -50%"},
-    "VOLMAGEDDON_2018": {"start": "2018-01-26", "end": "2018-03-31", "description": "XIV implosion, VIX spike from 11 to 50"},
-    "COVID_2020": {"start": "2020-02-19", "end": "2020-04-30", "description": "Pandemic crash — fastest bear market in history"},
-    "RATE_HIKE_2022": {"start": "2022-01-03", "end": "2022-10-31", "description": "Aggressive Fed tightening, bonds and equities both down"},
-    "TAPER_TANTRUM_2013": {"start": "2013-05-01", "end": "2013-09-30", "description": "Bond market sell-off on Fed tapering signal"},
+    "GFC_2008": {
+        "start": "2008-09-01",
+        "end": "2009-03-31",
+        "description": "Global Financial Crisis — credit collapse, equity -50%",
+    },
+    "VOLMAGEDDON_2018": {
+        "start": "2018-01-26",
+        "end": "2018-03-31",
+        "description": "XIV implosion, VIX spike from 11 to 50",
+    },
+    "COVID_2020": {
+        "start": "2020-02-19",
+        "end": "2020-04-30",
+        "description": "Pandemic crash — fastest bear market in history",
+    },
+    "RATE_HIKE_2022": {
+        "start": "2022-01-03",
+        "end": "2022-10-31",
+        "description": "Aggressive Fed tightening, bonds and equities both down",
+    },
+    "TAPER_TANTRUM_2013": {
+        "start": "2013-05-01",
+        "end": "2013-09-30",
+        "description": "Bond market sell-off on Fed tapering signal",
+    },
 }
 
 
@@ -90,7 +110,10 @@ def apply_scenario(
     recovery = 0
     if in_dd.any():
         last_dd_idx = in_dd[::-1].idxmax()
-        recovery = int((returns.index[-1] - last_dd_idx).days) if last_dd_idx < returns.index[-1] else 0
+        if last_dd_idx < returns.index[-1]:
+            recovery = int((returns.index[-1] - last_dd_idx).days)
+        else:
+            recovery = 0
 
     return ScenarioResult(
         scenario_name=scenario_name,

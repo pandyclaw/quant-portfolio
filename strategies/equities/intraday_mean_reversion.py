@@ -370,16 +370,18 @@ class IntradayMeanReversion:
             elif in_trade:
                 cum_ret += returns[i]
                 if positions[i] == 0:
-                    trades.append({
-                        "entry_date": str(index[entry_idx].date()),
-                        "exit_date": str(index[i].date()),
-                        "direction": "long" if entry_dir > 0 else "short",
-                        "holding_bars": i - entry_idx,
-                        "pnl_pct": round(cum_ret * 100, 4),
-                        "z_entry": round(signals_df["z_score"].values[entry_idx], 2),
-                        "z_exit": round(signals_df["z_score"].values[i], 2),
-                        "kill_switch_exit": bool(signals_df["kill_switch"].values[i]),
-                    })
+                    trades.append(
+                        {
+                            "entry_date": str(index[entry_idx].date()),
+                            "exit_date": str(index[i].date()),
+                            "direction": "long" if entry_dir > 0 else "short",
+                            "holding_bars": i - entry_idx,
+                            "pnl_pct": round(cum_ret * 100, 4),
+                            "z_entry": round(signals_df["z_score"].values[entry_idx], 2),
+                            "z_exit": round(signals_df["z_score"].values[i], 2),
+                            "kill_switch_exit": bool(signals_df["kill_switch"].values[i]),
+                        }
+                    )
                     in_trade = False
 
         return trades

@@ -83,13 +83,11 @@ class CrossSectionalMomentum:
 
         return momentum
 
-    def compute_weights(
-        self, rankings: pd.DataFrame, prices: pd.DataFrame
-    ) -> pd.DataFrame:
+    def compute_weights(self, rankings: pd.DataFrame, prices: pd.DataFrame) -> pd.DataFrame:
         """Compute portfolio weights from momentum rankings."""
         returns = prices.pct_change().fillna(0)
         weights = pd.DataFrame(0.0, index=prices.index, columns=prices.columns)
-        n_assets = len(prices.columns)
+        len(prices.columns)
 
         for i in range(self.lookback_long, len(prices)):
             if (i - self.lookback_long) % self.rebalance_freq != 0:

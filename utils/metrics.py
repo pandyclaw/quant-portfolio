@@ -376,9 +376,7 @@ def compute_all_metrics(
     }
 
     if benchmark is not None:
-        result["information_ratio"] = information_ratio(
-            returns, benchmark, annualization
-        )
+        result["information_ratio"] = information_ratio(returns, benchmark, annualization)
 
     if trade_returns is not None and len(trade_returns) > 0:
         result["profit_factor"] = profit_factor(trade_returns)

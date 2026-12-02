@@ -58,9 +58,7 @@ class VarianceRiskPremium:
         self.exit_z = exit_z
         self.vol_target = vol_target
 
-    def compute_vrp(
-        self, spy_prices: pd.Series, vix_prices: pd.Series
-    ) -> pd.DataFrame:
+    def compute_vrp(self, spy_prices: pd.Series, vix_prices: pd.Series) -> pd.DataFrame:
         """Compute the variance risk premium time series.
 
         VRP = VIX/100 - realized_vol
@@ -80,16 +78,17 @@ class VarianceRiskPremium:
         vrp_std = vrp.rolling(self.vrp_lookback).std()
         vrp_z = (vrp - vrp_mean) / vrp_std.replace(0, np.nan)
 
-        return pd.DataFrame({
-            "implied_vol": implied_vol,
-            "realized_vol": realized_vol,
-            "vrp": vrp,
-            "vrp_z": vrp_z.fillna(0),
-        }, index=spy_prices.index)
+        return pd.DataFrame(
+            {
+                "implied_vol": implied_vol,
+                "realized_vol": realized_vol,
+                "vrp": vrp,
+                "vrp_z": vrp_z.fillna(0),
+            },
+            index=spy_prices.index,
+        )
 
-    def generate_signals(
-        self, spy_prices: pd.Series, vix_prices: pd.Series
-    ) -> pd.DataFrame:
+    def generate_signals(self, spy_prices: pd.Series, vix_prices: pd.Series) -> pd.DataFrame:
         """Generate VRP signals.
 
         Long SPY when VRP is elevated (z > entry_z) — selling vol.

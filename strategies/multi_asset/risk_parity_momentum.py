@@ -58,9 +58,7 @@ class RiskParityMomentum:
         self.rebalance_freq = rebalance_freq
         self.vol_target = vol_target
 
-    def compute_risk_parity_weights(
-        self, returns: pd.DataFrame, lookback: int = 63
-    ) -> pd.Series:
+    def compute_risk_parity_weights(self, returns: pd.DataFrame, lookback: int = 63) -> pd.Series:
         """Compute inverse-vol weights (risk parity).
 
         Each asset gets weight proportional to 1/vol so all assets

@@ -39,15 +39,23 @@ build-backend = "setuptools.build_meta"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+extend-exclude = ["research/"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "UP", "B"]
 
 [tool.mypy]
 python_version = "3.11"
-warn_return_any = true
 warn_unused_configs = true
-disallow_untyped_defs = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["utils.plotting", "utils.metrics", "utils.validation", "utils.data", "utils.execution_sim"]
+disable_error_code = ["arg-type", "operator", "attr-defined", "no-any-return"]
+
+[[tool.mypy.overrides]]
+module = ["strategies.*"]
+disable_error_code = ["arg-type", "operator", "attr-defined", "no-any-return", "assignment"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

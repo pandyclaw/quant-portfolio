@@ -20,12 +20,15 @@ def strategy_returns() -> pd.DataFrame:
     rng = np.random.RandomState(42)
     n = 504
     dates = pd.bdate_range("2022-01-03", periods=n)
-    return pd.DataFrame({
-        "strat_a": rng.normal(0.0004, 0.010, n),
-        "strat_b": rng.normal(0.0003, 0.008, n),
-        "strat_c": rng.normal(0.0002, 0.012, n),
-        "strat_d": rng.normal(0.0005, 0.015, n),
-    }, index=dates)
+    return pd.DataFrame(
+        {
+            "strat_a": rng.normal(0.0004, 0.010, n),
+            "strat_b": rng.normal(0.0003, 0.008, n),
+            "strat_c": rng.normal(0.0002, 0.012, n),
+            "strat_d": rng.normal(0.0005, 0.015, n),
+        },
+        index=dates,
+    )
 
 
 class TestMeanVariance:
@@ -48,6 +51,7 @@ class TestMinVariance:
         n = len(strategy_returns.columns)
         eq_w = np.ones(n) / n
         from portfolio.optimizer import _shrunk_covariance
+
         cov = _shrunk_covariance(strategy_returns) * 252
         eq_vol = float(np.sqrt(eq_w @ cov @ eq_w))
         assert mv.expected_vol <= eq_vol + 0.001

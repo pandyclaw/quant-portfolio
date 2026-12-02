@@ -61,8 +61,15 @@ def plot_equity_curve(
 
     ax.plot(equity.index, equity.values, color=COLORS["strategy"], linewidth=1.5, label=strat_label)
     if benchmark is not None:
-        ax.plot(benchmark.index, benchmark.values, color=COLORS["benchmark"],
-                linewidth=1, linestyle="--", alpha=0.7, label=bench_label)
+        ax.plot(
+            benchmark.index,
+            benchmark.values,
+            color=COLORS["benchmark"],
+            linewidth=1,
+            linestyle="--",
+            alpha=0.7,
+            label=bench_label,
+        )
 
     ax.set_title(title, fontsize=14, pad=10)
     ax.set_ylabel("Equity ($)", color="#888")
@@ -123,15 +130,33 @@ def plot_monthly_returns_heatmap(
 
     monthly = returns.resample("ME").apply(lambda x: (1 + x).prod() - 1) * 100
     table = monthly.groupby([monthly.index.year, monthly.index.month]).first().unstack()
-    table.columns = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    table.columns = [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+    ]
 
     fig, ax = plt.subplots(figsize=(12, max(3, len(table) * 0.5)), facecolor="#0a0a1a")
     _style_axis(ax)
 
     sns.heatmap(
-        table, annot=True, fmt=".1f", cmap="RdYlGn", center=0,
-        linewidths=0.5, linecolor="#333", ax=ax,
+        table,
+        annot=True,
+        fmt=".1f",
+        cmap="RdYlGn",
+        center=0,
+        linewidths=0.5,
+        linecolor="#333",
+        ax=ax,
         cbar_kws={"label": "Return (%)"},
     )
     ax.set_title(title, fontsize=14, pad=10)

@@ -170,7 +170,7 @@ def yield_curve_pca(
 
     names = ["Level", "Slope", "Curvature"][:n_components]
     if n_components > 3:
-        names += [f"PC{i+1}" for i in range(3, n_components)]
+        names += [f"PC{i + 1}" for i in range(3, n_components)]
 
     if maturities is None:
         maturities = np.arange(yield_history.shape[1])

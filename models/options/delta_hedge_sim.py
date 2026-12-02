@@ -82,6 +82,7 @@ def simulate_delta_hedge(
     initial_premium = call_price(price_path[0], K, T, r, sigma)
     if option_type == "put":
         from models.options.black_scholes import put_price
+
         initial_premium = put_price(price_path[0], K, T, r, sigma)
 
     # Track P&L components
@@ -129,12 +130,14 @@ def simulate_delta_hedge(
     total_theta = float(np.sum(theta_pnl))
     total_pnl = initial_premium - payoff + total_hedge_pnl
 
-    components = pd.DataFrame({
-        "delta_pnl": delta_pnl,
-        "gamma_pnl": gamma_pnl,
-        "theta_pnl": theta_pnl,
-        "price": price_path,
-    })
+    components = pd.DataFrame(
+        {
+            "delta_pnl": delta_pnl,
+            "gamma_pnl": gamma_pnl,
+            "theta_pnl": theta_pnl,
+            "price": price_path,
+        }
+    )
 
     return DeltaHedgeResult(
         pnl_total=total_pnl,

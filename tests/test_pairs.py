@@ -14,9 +14,7 @@ class TestFit:
         y, x = cointegrated_pair
         strategy = GoldSilverPairs()
         result = strategy.fit(y, x)
-        assert result.is_cointegrated, (
-            f"Should detect cointegration (p={result.adf_pvalue:.4f})"
-        )
+        assert result.is_cointegrated, f"Should detect cointegration (p={result.adf_pvalue:.4f})"
         assert result.adf_pvalue < 0.05
 
     def test_half_life_positive_for_cointegrated(
@@ -53,9 +51,7 @@ class TestFit:
 
 
 class TestSignals:
-    def test_signals_generated(
-        self, cointegrated_pair: tuple[pd.Series, pd.Series]
-    ) -> None:
+    def test_signals_generated(self, cointegrated_pair: tuple[pd.Series, pd.Series]) -> None:
         y, x = cointegrated_pair
         strategy = GoldSilverPairs(entry_z=1.5)
         strategy.fit(y, x)
@@ -70,9 +66,7 @@ class TestSignals:
         non_zero = (signals_df["signal"] != 0).sum()
         assert non_zero > 0, "Should generate at least some signals"
 
-    def test_no_consecutive_entries(
-        self, cointegrated_pair: tuple[pd.Series, pd.Series]
-    ) -> None:
+    def test_no_consecutive_entries(self, cointegrated_pair: tuple[pd.Series, pd.Series]) -> None:
         y, x = cointegrated_pair
         strategy = GoldSilverPairs()
         strategy.fit(y, x)
@@ -86,14 +80,10 @@ class TestSignals:
             if positions[i - 1] == -1:
                 assert positions[i] in (0, -1), "Cannot go from short to long without flat"
 
-    def test_max_holding_enforced(
-        self, cointegrated_pair: tuple[pd.Series, pd.Series]
-    ) -> None:
+    def test_max_holding_enforced(self, cointegrated_pair: tuple[pd.Series, pd.Series]) -> None:
         y, x = cointegrated_pair
         max_hold = 20
-        strategy = GoldSilverPairs(
-            entry_z=1.0, exit_z=0.1, stop_z=10.0, max_holding_days=max_hold
-        )
+        strategy = GoldSilverPairs(entry_z=1.0, exit_z=0.1, stop_z=10.0, max_holding_days=max_hold)
         result = strategy.backtest(y, x)
         # Check actual trade holding days from extracted trades
         for t in result["trades"]:
@@ -103,9 +93,7 @@ class TestSignals:
 
 
 class TestBacktest:
-    def test_backtest_runs(
-        self, cointegrated_pair: tuple[pd.Series, pd.Series]
-    ) -> None:
+    def test_backtest_runs(self, cointegrated_pair: tuple[pd.Series, pd.Series]) -> None:
         y, x = cointegrated_pair
         strategy = GoldSilverPairs(entry_z=1.5)
         result = strategy.backtest(y, x, initial_capital=100_000)
@@ -117,9 +105,7 @@ class TestBacktest:
         assert isinstance(result["equity"], pd.Series)
         assert len(result["equity"]) == len(y)
 
-    def test_costs_reduce_returns(
-        self, cointegrated_pair: tuple[pd.Series, pd.Series]
-    ) -> None:
+    def test_costs_reduce_returns(self, cointegrated_pair: tuple[pd.Series, pd.Series]) -> None:
         y, x = cointegrated_pair
         strategy_no_cost = GoldSilverPairs(entry_z=1.5)
         strategy_cost = GoldSilverPairs(entry_z=1.5)
@@ -132,9 +118,7 @@ class TestBacktest:
         ret_cost = result_cost["metrics"]["total_return"]
         assert ret_cost <= ret_no_cost, "Transaction costs should reduce returns"
 
-    def test_equity_starts_at_capital(
-        self, cointegrated_pair: tuple[pd.Series, pd.Series]
-    ) -> None:
+    def test_equity_starts_at_capital(self, cointegrated_pair: tuple[pd.Series, pd.Series]) -> None:
         y, x = cointegrated_pair
         capital = 50_000
         strategy = GoldSilverPairs()

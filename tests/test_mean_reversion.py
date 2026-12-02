@@ -49,9 +49,7 @@ class TestSignals:
         close[60:70] = np.linspace(85, 95, 10)
         prices = pd.DataFrame({"close": close}, index=dates)
 
-        strategy = IntradayMeanReversion(
-            entry_z=1.0, daily_dd_limit=0.01
-        )
+        strategy = IntradayMeanReversion(entry_z=1.0, daily_dd_limit=0.01)
         signals_df = strategy.generate_signals(prices)
         # Kill switch should activate during the crash
         assert signals_df["kill_switch"].any(), "Kill switch should fire during crash"

@@ -328,9 +328,7 @@ def simulate_execution(
                 new_shares = int(trade_capital / open_px) if open_px > 0 else 0
 
                 if new_shares > 0:
-                    open_cost = estimate_trade_cost(
-                        open_px, new_shares, open_side, cost_config
-                    )
+                    open_cost = estimate_trade_cost(open_px, new_shares, open_side, cost_config)
                     cash -= new_shares * open_px + open_cost
                     shares_held = float(new_shares * (1 if target_pos > 0 else -1))
                     costs[i] += open_cost

@@ -354,9 +354,7 @@ class GoldSilverPairs:
         # Compute metrics (OOS only = second half)
         oos_returns = returns_series.iloc[split:]
         oos_equity = equity_series.iloc[split:]
-        metrics = compute_all_metrics(
-            oos_returns, equity_curve=oos_equity, trade_returns=trade_pnl
-        )
+        metrics = compute_all_metrics(oos_returns, equity_curve=oos_equity, trade_returns=trade_pnl)
         metrics["is_cointegrated"] = fit_result.is_cointegrated
         metrics["half_life"] = fit_result.half_life
         metrics["hurst_exponent"] = fit_result.hurst_exponent
@@ -459,15 +457,17 @@ class GoldSilverPairs:
             elif in_trade:
                 cumulative_ret += spread_returns[i]
                 if positions[i] == 0:
-                    trades.append({
-                        "entry_date": str(index[entry_idx].date()),
-                        "exit_date": str(index[i].date()),
-                        "direction": "long" if entry_dir > 0 else "short",
-                        "holding_days": i - entry_idx,
-                        "pnl_pct": round(cumulative_ret * 100, 4),
-                        "z_entry": round(signals_df["z_score"].values[entry_idx], 2),
-                        "z_exit": round(signals_df["z_score"].values[i], 2),
-                    })
+                    trades.append(
+                        {
+                            "entry_date": str(index[entry_idx].date()),
+                            "exit_date": str(index[i].date()),
+                            "direction": "long" if entry_dir > 0 else "short",
+                            "holding_days": i - entry_idx,
+                            "pnl_pct": round(cumulative_ret * 100, 4),
+                            "z_entry": round(signals_df["z_score"].values[entry_idx], 2),
+                            "z_exit": round(signals_df["z_score"].values[i], 2),
+                        }
+                    )
                     in_trade = False
 
         return trades

@@ -65,9 +65,7 @@ class FuturesCarry:
         carry_vol = carry / vol.replace(0, np.nan)
         return carry_vol.fillna(0)
 
-    def compute_weights(
-        self, carry_signals: pd.DataFrame, prices: pd.DataFrame
-    ) -> pd.DataFrame:
+    def compute_weights(self, carry_signals: pd.DataFrame, prices: pd.DataFrame) -> pd.DataFrame:
         """Compute weights: long positive carry, short negative carry."""
         returns = prices.pct_change().fillna(0)
         weights = pd.DataFrame(0.0, index=prices.index, columns=prices.columns)

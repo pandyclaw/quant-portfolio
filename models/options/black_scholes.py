@@ -57,9 +57,7 @@ def _d2(S: float, K: float, T: float, r: float, sigma: float) -> float:
     return _d1(S, K, T, r, sigma) - sigma * np.sqrt(T)
 
 
-def call_price(
-    S: float, K: float, T: float, r: float, sigma: float
-) -> float:
+def call_price(S: float, K: float, T: float, r: float, sigma: float) -> float:
     """Black-Scholes call option price.
 
     Parameters
@@ -77,9 +75,7 @@ def call_price(
     return float(S * norm.cdf(d1) - K * np.exp(-r * T) * norm.cdf(d2))
 
 
-def put_price(
-    S: float, K: float, T: float, r: float, sigma: float
-) -> float:
+def put_price(S: float, K: float, T: float, r: float, sigma: float) -> float:
     """Black-Scholes put option price."""
     if T <= 0:
         return max(K - S, 0.0)
@@ -104,8 +100,13 @@ def greeks(
     option_type : 'call' or 'put'
     """
     if T <= 0 or sigma <= 0:
-        intrinsic = max(S - K, 0) if option_type == "call" else max(K - S, 0)
-        d = 1.0 if (option_type == "call" and S > K) else (-1.0 if option_type == "put" and K > S else 0.0)
+        max(S - K, 0) if option_type == "call" else max(K - S, 0)
+        if option_type == "call" and S > K:
+            d = 1.0
+        elif option_type == "put" and K > S:
+            d = -1.0
+        else:
+            d = 0.0
         return GreeksResult(delta=d, gamma=0.0, theta=0.0, vega=0.0, rho=0.0)
 
     d1 = _d1(S, K, T, r, sigma)
@@ -122,15 +123,13 @@ def greeks(
 
     if option_type == "call":
         delta = float(norm.cdf(d1))
-        theta = float(
-            (-S * pdf_d1 * sigma / (2 * sqrt_T)) - r * K * discount * norm.cdf(d2)
-        ) / 365  # Per calendar day
+        theta = (
+            float((-S * pdf_d1 * sigma / (2 * sqrt_T)) - r * K * discount * norm.cdf(d2)) / 365
+        )  # Per calendar day
         rho = float(K * T * discount * norm.cdf(d2) / 100)
     else:
         delta = float(norm.cdf(d1) - 1)
-        theta = float(
-            (-S * pdf_d1 * sigma / (2 * sqrt_T)) + r * K * discount * norm.cdf(-d2)
-        ) / 365
+        theta = float((-S * pdf_d1 * sigma / (2 * sqrt_T)) + r * K * discount * norm.cdf(-d2)) / 365
         rho = float(-K * T * discount * norm.cdf(-d2) / 100)
 
     return GreeksResult(delta=delta, gamma=gamma, theta=theta, vega=vega, rho=rho)

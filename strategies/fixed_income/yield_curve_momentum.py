@@ -114,8 +114,13 @@ class YieldCurveMomentum:
             positions[i] = position
 
         return pd.DataFrame(
-            {"slope": slope, "slope_momentum": slope_mom, "z_score": z_scores,
-             "signal": signals, "position": positions},
+            {
+                "slope": slope,
+                "slope_momentum": slope_mom,
+                "z_score": z_scores,
+                "signal": signals,
+                "position": positions,
+            },
             index=prices.index,
         )
 

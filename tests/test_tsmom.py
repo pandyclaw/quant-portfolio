@@ -39,9 +39,7 @@ class TestSignals:
         # All values should be 0 or 1
         assert set(signals.values.flatten()).issubset({0, 1})
 
-    def test_trending_asset_has_positive_signal(
-        self, multi_asset_prices: pd.DataFrame
-    ) -> None:
+    def test_trending_asset_has_positive_signal(self, multi_asset_prices: pd.DataFrame) -> None:
         strategy = TSMOMRotation()
         signals = strategy.compute_signals(multi_asset_prices)
         # SPY (uptrend) should have positive signal most of the time
@@ -61,9 +59,7 @@ class TestWeights:
             max_sum = active_rows.sum(axis=1).max()
             assert max_sum <= 1.01, f"Equal weights should sum to ~1.0, got {max_sum:.3f}"
 
-    def test_vol_target_scales_by_volatility(
-        self, multi_asset_prices: pd.DataFrame
-    ) -> None:
+    def test_vol_target_scales_by_volatility(self, multi_asset_prices: pd.DataFrame) -> None:
         strategy = TSMOMRotation(weighting="vol_target")
         signals = strategy.compute_signals(multi_asset_prices)
         weights = strategy.compute_weights(signals, multi_asset_prices)

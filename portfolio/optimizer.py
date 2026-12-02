@@ -267,7 +267,7 @@ def hierarchical_risk_parity(
             for i in left:
                 weights[i] *= alpha
             for i in right:
-                weights[i] *= (1 - alpha)
+                weights[i] *= 1 - alpha
 
             if len(left) > 1:
                 new_clusters.append(left)
@@ -334,48 +334,70 @@ def compare_methods(
             cov = _shrunk_covariance(returns) * 252
             ret = float(w @ mu)
             vol = float(np.sqrt(w @ cov @ w))
-            results.append({
-                "method": "equal_weight",
-                "expected_return": ret,
-                "expected_vol": vol,
-                "sharpe": ret / vol if vol > 0 else 0,
-                **{returns.columns[i]: round(w[i], 4) for i in range(n)},
-            })
+            results.append(
+                {
+                    "method": "equal_weight",
+                    "expected_return": ret,
+                    "expected_vol": vol,
+                    "sharpe": ret / vol if vol > 0 else 0,
+                    **{returns.columns[i]: round(w[i], 4) for i in range(n)},
+                }
+            )
         elif method == "mean_variance":
             opt = mean_variance(returns)
-            results.append({
-                "method": opt.method,
-                "expected_return": opt.expected_return,
-                "expected_vol": opt.expected_vol,
-                "sharpe": opt.sharpe_ratio,
-                **{opt.asset_names[i]: round(opt.weights[i], 4) for i in range(len(opt.weights))},
-            })
+            results.append(
+                {
+                    "method": opt.method,
+                    "expected_return": opt.expected_return,
+                    "expected_vol": opt.expected_vol,
+                    "sharpe": opt.sharpe_ratio,
+                    **{
+                        opt.asset_names[i]: round(opt.weights[i], 4)
+                        for i in range(len(opt.weights))
+                    },
+                }
+            )
         elif method == "min_variance":
             opt = min_variance(returns)
-            results.append({
-                "method": opt.method,
-                "expected_return": opt.expected_return,
-                "expected_vol": opt.expected_vol,
-                "sharpe": opt.sharpe_ratio,
-                **{opt.asset_names[i]: round(opt.weights[i], 4) for i in range(len(opt.weights))},
-            })
+            results.append(
+                {
+                    "method": opt.method,
+                    "expected_return": opt.expected_return,
+                    "expected_vol": opt.expected_vol,
+                    "sharpe": opt.sharpe_ratio,
+                    **{
+                        opt.asset_names[i]: round(opt.weights[i], 4)
+                        for i in range(len(opt.weights))
+                    },
+                }
+            )
         elif method == "risk_parity":
             opt = risk_parity(returns)
-            results.append({
-                "method": opt.method,
-                "expected_return": opt.expected_return,
-                "expected_vol": opt.expected_vol,
-                "sharpe": opt.sharpe_ratio,
-                **{opt.asset_names[i]: round(opt.weights[i], 4) for i in range(len(opt.weights))},
-            })
+            results.append(
+                {
+                    "method": opt.method,
+                    "expected_return": opt.expected_return,
+                    "expected_vol": opt.expected_vol,
+                    "sharpe": opt.sharpe_ratio,
+                    **{
+                        opt.asset_names[i]: round(opt.weights[i], 4)
+                        for i in range(len(opt.weights))
+                    },
+                }
+            )
         elif method == "hrp":
             opt = hierarchical_risk_parity(returns)
-            results.append({
-                "method": opt.method,
-                "expected_return": opt.expected_return,
-                "expected_vol": opt.expected_vol,
-                "sharpe": opt.sharpe_ratio,
-                **{opt.asset_names[i]: round(opt.weights[i], 4) for i in range(len(opt.weights))},
-            })
+            results.append(
+                {
+                    "method": opt.method,
+                    "expected_return": opt.expected_return,
+                    "expected_vol": opt.expected_vol,
+                    "sharpe": opt.sharpe_ratio,
+                    **{
+                        opt.asset_names[i]: round(opt.weights[i], 4)
+                        for i in range(len(opt.weights))
+                    },
+                }
+            )
 
     return pd.DataFrame(results)

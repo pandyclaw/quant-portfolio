@@ -268,11 +268,13 @@ class TSMOMRotation:
             col_signals = signals[col]
             entries = ((col_signals == 1) & (col_signals.shift(1) == 0)).sum()
             active_pct = (col_signals > 0).mean() * 100
-            trades_summary.append({
-                "asset": col,
-                "entries": int(entries),
-                "active_pct": round(float(active_pct), 1),
-            })
+            trades_summary.append(
+                {
+                    "asset": col,
+                    "entries": int(entries),
+                    "active_pct": round(float(active_pct), 1),
+                }
+            )
 
         return {
             "metrics": metrics,

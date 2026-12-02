@@ -86,15 +86,17 @@ def generate_sample_trades(output_path: str = "sample_trades.csv") -> pd.DataFra
         quantities.append(qty)
         pnls.append(round(pnl, 2))
 
-    df = pd.DataFrame({
-        "Date": dates[:n].strftime("%Y-%m-%d"),
-        "Ticker": tickers,
-        "Action": actions,
-        "Quantity": quantities,
-        "Entry_Price": entry_prices,
-        "Exit_Price": exit_prices,
-        "PnL": pnls,
-    })
+    df = pd.DataFrame(
+        {
+            "Date": dates[:n].strftime("%Y-%m-%d"),
+            "Ticker": tickers,
+            "Action": actions,
+            "Quantity": quantities,
+            "Entry_Price": entry_prices,
+            "Exit_Price": exit_prices,
+            "PnL": pnls,
+        }
+    )
 
     df.to_csv(output_path, index=False)
     print(f"Generated {n} sample trades → {output_path}")
@@ -199,9 +201,9 @@ def analyze(trades: pd.DataFrame, initial_capital: float = 100_000.0) -> None:
 
     print(f"\n{'Trades':.<40} {n_trades}")
     print(f"{'Winners':.<40} {n_winners} ({wr:.1%})")
-    print(f"{'Losers':.<40} {n_losers} ({1-wr:.1%})")
+    print(f"{'Losers':.<40} {n_losers} ({1 - wr:.1%})")
     print(f"{'Total P&L':.<40} ${total_pnl:,.2f}")
-    print(f"{'Total Return':.<40} {total_pnl/initial_capital:.2%}")
+    print(f"{'Total Return':.<40} {total_pnl / initial_capital:.2%}")
     print(f"{'Avg Win':.<40} ${avg_win:,.2f}")
     print(f"{'Avg Loss':.<40} ${avg_loss:,.2f}")
     print(f"{'Avg Risk:Reward':.<40} {rr:.2f}")
@@ -252,16 +254,19 @@ def analyze(trades: pd.DataFrame, initial_capital: float = 100_000.0) -> None:
     print(f"{'Metric':<30} {'Original':>15} {'With Breaker':>15} {'Delta':>10}")
     print("-" * 70)
     print(f"{'Total Return':<30} {orig_ret:>14.2%} {cb_ret:>14.2%} {delta_ret:>+9.2%}")
-    print(f"{'Sharpe Ratio':<30} {sr:>15.3f} {cb_sr:>15.3f} {cb_sr-sr:>+10.3f}")
-    print(f"{'Max Drawdown':<30} {mdd:>14.2%} {cb_mdd:>14.2%} {cb_mdd-mdd:>+9.2%}")
+    print(f"{'Sharpe Ratio':<30} {sr:>15.3f} {cb_sr:>15.3f} {cb_sr - sr:>+10.3f}")
+    print(f"{'Max Drawdown':<30} {mdd:>14.2%} {cb_mdd:>14.2%} {cb_mdd - mdd:>+9.2%}")
     print(f"{'Breaker Active':<30} {'':>15} {breaker_active:>12} trades")
 
     # Equity curve comparison
     print(f"\n{'─ Equity Curve (last 20 trades) ─':─^70}")
-    comparison = pd.DataFrame({
-        "Original": equity.tail(20).values,
-        "With_Breaker": cb_equity.tail(20).values,
-    }, index=range(max(0, len(equity) - 20), len(equity)))
+    comparison = pd.DataFrame(
+        {
+            "Original": equity.tail(20).values,
+            "With_Breaker": cb_equity.tail(20).values,
+        },
+        index=range(max(0, len(equity) - 20), len(equity)),
+    )
     print(comparison.to_string())
 
     print(f"\n{'=' * 70}")

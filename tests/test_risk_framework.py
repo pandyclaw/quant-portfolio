@@ -26,12 +26,15 @@ def multi_strategy_returns() -> pd.DataFrame:
     n = 504
     dates = pd.bdate_range("2022-01-03", periods=n)
     common = rng.normal(0, 0.005, n)  # Common market factor
-    return pd.DataFrame({
-        "momentum": common + rng.normal(0.0003, 0.008, n),
-        "mean_rev": -0.3 * common + rng.normal(0.0002, 0.006, n),
-        "carry": 0.2 * common + rng.normal(0.0004, 0.007, n),
-        "vol_sell": -0.5 * common + rng.normal(0.0001, 0.010, n),
-    }, index=dates)
+    return pd.DataFrame(
+        {
+            "momentum": common + rng.normal(0.0003, 0.008, n),
+            "mean_rev": -0.3 * common + rng.normal(0.0002, 0.006, n),
+            "carry": 0.2 * common + rng.normal(0.0004, 0.007, n),
+            "vol_sell": -0.5 * common + rng.normal(0.0001, 0.010, n),
+        },
+        index=dates,
+    )
 
 
 class TestStressTest:

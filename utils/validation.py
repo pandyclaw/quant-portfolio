@@ -119,8 +119,7 @@ def deflated_sharpe_ratio(
     if sharpe_std is None:
         excess_kurt = kurtosis - 3.0
         se_sr = np.sqrt(
-            (1 - skewness * observed_sharpe + (excess_kurt / 4) * observed_sharpe**2)
-            / num_returns
+            (1 - skewness * observed_sharpe + (excess_kurt / 4) * observed_sharpe**2) / num_returns
         )
     else:
         se_sr = sharpe_std
@@ -181,10 +180,7 @@ def expected_max_sharpe(
     # Adjust for non-normality
     excess_kurt = kurtosis - 3.0
     if abs(skewness) > 0 or abs(excess_kurt) > 0:
-        se = np.sqrt(
-            (1 - skewness * e_max + (excess_kurt / 4) * e_max**2)
-            / max(num_returns, 1)
-        )
+        se = np.sqrt((1 - skewness * e_max + (excess_kurt / 4) * e_max**2) / max(num_returns, 1))
         e_max = e_max * (1 + se * 0.1)
 
     return float(e_max)
