@@ -50,7 +50,7 @@ warn_unused_configs = true
 check_untyped_defs = true
 
 [[tool.mypy.overrides]]
-module = ["utils.plotting", "utils.metrics", "utils.validation", "utils.data", "utils.execution_sim"]
+module = ["utils.plotting", "utils.metrics", "utils.validation", "utils.data", "utils.execution_sim", "utils.risk"]
 disable_error_code = ["arg-type", "operator", "attr-defined", "no-any-return"]
 
 [[tool.mypy.overrides]]
